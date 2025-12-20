@@ -41,7 +41,7 @@ public class ProductoController {
     }
 
     @PutMapping("/{id}")
-    public Producto actualizar(@PathVariable Long id, @RequestBody Producto producto) {
+    public Producto actualizar(@PathVariable Long id, @RequestBody Productodto producto) {
         return productoService.actualizar(id, producto);
     }
 

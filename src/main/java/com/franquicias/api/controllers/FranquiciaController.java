@@ -42,7 +42,7 @@ public class FranquiciaController {
     }
 
     @PutMapping("/{id}")
-    public Franquicia actualizar(@PathVariable Long id, @RequestBody Franquicia franquicia) {
+    public Franquicia actualizar(@PathVariable Long id, @RequestBody Franquiciadto franquicia) {
         return franquiciaService.actualizar(id, franquicia);
     }
 

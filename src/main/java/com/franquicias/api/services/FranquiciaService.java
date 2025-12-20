@@ -33,9 +33,13 @@ public class FranquiciaService {
         franquiciaRepository.deleteById(id);
     }
 
-    public Franquicia actualizar(Long id, Franquicia franquicia) {
-        franquicia.setId(id);
-        return franquiciaRepository.save(franquicia);
+    public Franquicia actualizar(Long id, Franquiciadto franquicia) {
+        Franquicia existingFranquicia = franquiciaRepository.findById(id).orElse(null);
+        if (existingFranquicia == null) {
+            throw new IllegalArgumentException("Franquicia no encontrada con ID: " + id);
+        }
+        existingFranquicia.setNombre(franquicia.getNombre());
+        return franquiciaRepository.save(existingFranquicia);
     }
 
     public Franquicia obtenerPorId(Long id) {

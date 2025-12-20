@@ -41,7 +41,7 @@ public class SucursalController {
     }
 
     @PutMapping("/{id}")
-    public Sucursal actualizar(@PathVariable Long id, @RequestBody Sucursal sucursal) {
+    public Sucursal actualizar(@PathVariable Long id, @RequestBody Sucursaldto sucursal) {
         return sucursalService.actualizar(id, sucursal);
     }
 

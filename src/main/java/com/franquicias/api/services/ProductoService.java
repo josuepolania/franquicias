@@ -42,9 +42,14 @@ public class ProductoService {
         productoRepository.deleteById(id);
     }
 
-    public Producto actualizar(Long id, Producto producto) {
-        producto.setId(id);
-        return productoRepository.save(producto);
+    public Producto actualizar(Long id, Productodto producto) {
+        Producto existingProducto = productoRepository.findById(id).orElse(null);
+        if (existingProducto == null) {
+            throw new IllegalArgumentException("Producto no encontrado con ID: " + id);
+        }
+        existingProducto.setNombre(producto.getNombre());
+        existingProducto.setCantidad(producto.getCantidad());
+        return productoRepository.save(existingProducto);
     }
 
     public Producto obtenerPorId(Long id) {

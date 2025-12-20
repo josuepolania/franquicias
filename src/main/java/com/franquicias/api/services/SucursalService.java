@@ -40,9 +40,13 @@ public class SucursalService {
         sucursalRepository.deleteById(id);
     }
 
-    public Sucursal actualizar(Long id, Sucursal sucursal) {
-        sucursal.setId(id);
-        return sucursalRepository.save(sucursal);
+    public Sucursal actualizar(Long id, Sucursaldto sucursal) {
+        Sucursal existingSucursal = sucursalRepository.findById(id).orElse(null);
+        if (existingSucursal == null) {
+            throw new IllegalArgumentException("Sucursal no encontrada con ID: " + id);
+        }
+        existingSucursal.setNombre(sucursal.getNombre());
+        return sucursalRepository.save(existingSucursal);
     }
 
     public Sucursal obtenerPorId(Long id) {
