@@ -12,5 +12,17 @@ services:
     volumes:
       - db_data:/var/lib/mysql
 
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    restart: always
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      MYSQL_ROOT_PASSWORD: 1234
+    ports:
+      - "9000:80"
+    depends_on:
+      - db    
+
 volumes:
   db_data:
