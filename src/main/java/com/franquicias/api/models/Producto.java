@@ -1,5 +1,7 @@
 package com.franquicias.api.models;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -25,6 +27,7 @@ public class Producto {
     @Column(nullable = false)
     private Integer cantidad;
 
+    @JsonIgnoreProperties("productos")
     @ManyToOne
     @JoinColumn(name = "sucursal_id", nullable = false)
     private Sucursal sucursal;

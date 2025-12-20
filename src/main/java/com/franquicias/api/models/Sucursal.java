@@ -2,6 +2,9 @@ package com.franquicias.api.models;
 
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -26,10 +29,12 @@ public class Sucursal {
     @Column(nullable = false)
     private String nombre;
 
+    @JsonIgnore
     @ManyToOne
     @JoinColumn(name = "franquicia_id", nullable = false)
     private Franquicia franquicia;
 
+    @JsonIgnoreProperties("sucursal")
     @OneToMany(mappedBy = "sucursal", orphanRemoval = true, cascade = CascadeType.ALL)
     private List<Producto> productos;
 }

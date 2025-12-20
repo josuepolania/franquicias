@@ -5,8 +5,10 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 import com.franquicias.api.models.Franquicia;
+import com.franquicias.api.models.Producto;
 import com.franquicias.api.models.dto.Franquiciadto;
 import com.franquicias.api.repositories.FranquiciaRepository;
+import com.franquicias.api.repositories.ProductoRepository;
 
 import lombok.RequiredArgsConstructor;
 
@@ -15,6 +17,7 @@ import lombok.RequiredArgsConstructor;
 public class FranquiciaService {
 
     private final FranquiciaRepository franquiciaRepository;
+    private final ProductoRepository productoRepository;
 
     public Franquicia crear(Franquiciadto franquicia) {
         Franquicia nueva = new Franquicia();
@@ -37,6 +40,10 @@ public class FranquiciaService {
 
     public Franquicia obtenerPorId(Long id) {
         return franquiciaRepository.findById(id).orElse(null);
+    }
+
+    public List<Producto> obtenerProductosPorFranquicia(Long franquiciaId) {
+        return productoRepository.productoPorSucursal(franquiciaId);
     }
 
 }

@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.franquicias.api.models.Franquicia;
+import com.franquicias.api.models.Producto;
 import com.franquicias.api.models.dto.Franquiciadto;
 import com.franquicias.api.services.FranquiciaService;
 
@@ -48,6 +49,11 @@ public class FranquiciaController {
     @GetMapping("/{id}")
     public Franquicia obtenerPorId(@PathVariable Long id) {
         return franquiciaService.obtenerPorId(id);
+    }
+
+    @GetMapping("/{id}/productos")
+    public List<Producto> obtenerProductosPorFranquicia(@PathVariable Long id) {
+        return franquiciaService.obtenerProductosPorFranquicia(id);
     }
 
 }
