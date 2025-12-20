@@ -6,4 +6,6 @@ import lombok.Data;
 public class Sucursaldto {
 
     private String nombre;
+
+    private Long franquiciaId;
 }
