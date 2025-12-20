@@ -27,7 +27,7 @@ public class FranquiciaController {
 
     @GetMapping
     public List<Franquicia> listar() {
-        return franquiciaService.obtenerTodas();
+        return franquiciaService.listar();
     }
 
     @DeleteMapping("/{id}")
@@ -36,9 +36,8 @@ public class FranquiciaController {
     }
 
     @PostMapping
-    public Franquicia guardar(@Valid @RequestBody Franquiciadto franquicia) {
-        System.out.println("esta es la franquicia " + franquicia.getNombre());
-        return franquiciaService.guardar(franquicia);
+    public Franquicia crear(@Valid @RequestBody Franquiciadto franquicia) {
+        return franquiciaService.crear(franquicia);
     }
 
     @PutMapping("/{id}")

@@ -16,13 +16,13 @@ public class FranquiciaService {
 
     private final FranquiciaRepository franquiciaRepository;
 
-    public Franquicia guardar(Franquiciadto franquicia) {
+    public Franquicia crear(Franquiciadto franquicia) {
         Franquicia nueva = new Franquicia();
         nueva.setNombre(franquicia.getNombre());
         return franquiciaRepository.save(nueva);
     }
 
-    public List<Franquicia> obtenerTodas() {
+    public List<Franquicia> listar() {
         return franquiciaRepository.findAll();
     }
 
