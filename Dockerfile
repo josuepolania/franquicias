@@ -1,4 +1,4 @@
-FROM amazoncorretto:17-alpine as builder
+FROM amazoncorretto:17-alpine AS builder
 COPY .mvn/ .mvn
 COPY mvnw pom.xml ./
 RUN ./mvnw dependency:go-offline
