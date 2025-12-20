@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 import com.franquicias.api.models.Franquicia;
+import com.franquicias.api.models.dto.Franquiciadto;
 import com.franquicias.api.repositories.FranquiciaRepository;
 
 import lombok.RequiredArgsConstructor;
@@ -15,8 +16,10 @@ public class FranquiciaService {
 
     private final FranquiciaRepository franquiciaRepository;
 
-    public Franquicia guardar(Franquicia franquicia) {
-        return franquiciaRepository.save(franquicia);
+    public Franquicia guardar(Franquiciadto franquicia) {
+        Franquicia nueva = new Franquicia();
+        nueva.setNombre(franquicia.getNombre());
+        return franquiciaRepository.save(nueva);
     }
 
     public List<Franquicia> obtenerTodas() {

@@ -7,13 +7,15 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.franquicias.api.models.Franquicia;
+import com.franquicias.api.models.dto.Franquiciadto;
 import com.franquicias.api.services.FranquiciaService;
 
-import io.swagger.v3.oas.annotations.parameters.RequestBody;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 @RequestMapping("/api/franquicia")
@@ -34,7 +36,8 @@ public class FranquiciaController {
     }
 
     @PostMapping
-    public Franquicia guardar(@RequestBody Franquicia franquicia) {
+    public Franquicia guardar(@Valid @RequestBody Franquiciadto franquicia) {
+        System.out.println("esta es la franquicia " + franquicia.getNombre());
         return franquiciaService.guardar(franquicia);
     }
 
