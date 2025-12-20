@@ -4,13 +4,18 @@ services:
     restart: always
     environment:
       MYSQL_ROOT_PASSWORD: 1234
-      MYSQL_DATABASE: db
+      MYSQL_DATABASE: mydb
       MYSQL_USER: user
       MYSQL_PASSWORD: 1234
     ports:
       - "3306:3306"
     volumes:
       - db_data:/var/lib/mysql
+    profiles:
+      - dev
+      - app
+    networks:
+      - principal
 
   phpmyadmin:
     image: phpmyadmin/phpmyadmin:latest
@@ -23,6 +28,29 @@ services:
       - "9000:80"
     depends_on:
       - db    
+    profiles:
+      - dev
+    networks:
+      - principal
+    
+  api:
+    build: .
+    restart: always
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://db:3306/mydb
+      - SPRING_DATASOURCE_USERNAME=user
+      - SPRING_DATASOURCE_PASSWORD=1234
+    profiles: 
+      - app
+    networks:
+      - principal
+
+networks:
+  principal:  
 
 volumes:
   db_data:
