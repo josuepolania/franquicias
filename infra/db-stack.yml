@@ -1,0 +1,30 @@
+AWSTemplateFormatVersion: 2010-09-09
+Description: base de datos franquicias
+
+Parameters:
+  DBPassword:
+    NoEcho: "true"
+    Description: ingrese la contraseña de la base de datos
+    Type: String
+
+  DBUsername:
+    Description: ingrese el usuario de la base de datos
+    Type: String
+    Default: admin
+
+Resources:
+  MyDB:
+    Type: "AWS::RDS::DBInstance"
+    DeletePolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      DBInstanceIdentifier: franquicias-db
+      DBName: db
+      DBInstanceClass: db.t4g.micro
+      AllocatedStorage: 20
+      Engine: MySQL
+      EngineVersion: "8.4.7"
+      MasterUsername: !Ref DBUsername
+      MasterUserPassword: !Ref DBPassword
+      BackupRetentionPeriod: 0
+      PubliclyAccessible: true
