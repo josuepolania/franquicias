@@ -18,7 +18,7 @@ import com.franquicias.api.services.ProductoService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
-@RequestMapping("/api/producto")
+@RequestMapping("/api/productos")
 @RequiredArgsConstructor
 @RestController
 public class ProductoController {

@@ -18,7 +18,7 @@ import com.franquicias.api.services.SucursalService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
-@RequestMapping("/api/sucursal")
+@RequestMapping("/api/sucursales")
 @RequiredArgsConstructor
 @RestController
 public class SucursalController {

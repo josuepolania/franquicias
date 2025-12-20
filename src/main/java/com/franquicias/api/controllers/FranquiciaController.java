@@ -19,7 +19,7 @@ import com.franquicias.api.services.FranquiciaService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
-@RequestMapping("/api/franquicia")
+@RequestMapping("/api/franquicias")
 @RequiredArgsConstructor
 @RestController
 public class FranquiciaController {
