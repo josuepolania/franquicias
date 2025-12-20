@@ -26,7 +26,7 @@ Permite desplegar la aplicacion en un entorno local
 Este comando levanta la aplicación y compila el API usando el profile `app`:
 
 ```bash
-docker compoce --profile app up
+docker compose --profile app up
 ```
 
 Ingrese al http://localhost:8080
@@ -36,7 +36,7 @@ Ingrese al http://localhost:8080
 Para desarrollar, usa el profile `dev`. Este comando levanta la base de datos y phpMyAdmin:
 
 ```bash
-docker compoce --profile dev up
+docker compose --profile dev up
 ```
 
 Si necesitas ejecutar el API directamente en tu máquina:
